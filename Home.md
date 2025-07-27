@@ -12,23 +12,35 @@ Toast supports API's to interact with the database with json style interface
 
 First install postman and play with it first to be familiar.
 
-# Configuration data - config.json
-<pre>
-{
-  "hostname": "https://ws-api.toasttab.com",
-  "clientId": "<GetFromToast>",
-  "clientSecret": "GetFromToast",
-  "restaurantGuid": "GetFromToast"
-} </pre>
+# Configuration data - .env
+When storing files in git, its unsafe to include secure information in repositories in case you share them with others.
+Have a file ".env" in your python script location and use that instead to allow other scripts to use the credentials.
 
+## How to consume this configuration data in python scripts?
+Install the following.
+<pre>
+# sudo apt-get install python3-dotenv
+
+OR
+
+#pip install dotenv 
+
+#cat .env
+# Toast Tab API Configuration
+TOAST_HOSTNAME=https://ws-api.toasttab.com
+TOAST_CLIENT_ID=Your Client ID
+TOAST_CLIENT_SECRET=Your Client Secret
+TOAST_RESTAURANT_GUID=Your Restaurant Guid
+</pre>
+
+* TOAST_HOSTNAME and TOAST_CLIENT_ID can be found from your API credentials area in toast web
 * restaurantGuid - Can be found by simply asking the toast help and the AI will provide it. The hard way is Toast Account->Business Information-> Restaurant Location. 
 
 # What problem did I want to solve?
-I wanted to solve 2 things. Dynamically generate a takeout menu with newly updated prices and avoiding editing them every time price is changed or new menu items are added. Here is how i went about solving this in stages. Of course with my favorite AI assistant :-)
-## Separate configuration data from code.
-This is nice to not mix config data with code. This allows easy distribution, avoids code duplication. There are multiple approaches.
-* config.json - just include it in your source to get the credentials.
-* .env file - more flexible and you can simply let python pull these from environment variables.
+I wanted to solve 2 things. 
+* Generate the menu list from the toast web
+* Print the menu in my preferred order of menu groups in text, PDF and a concise web format in html
 
+And I went to work with my favorite work horses, **ChatGPT**, **Cursor.ai** and Microsoft **copilot**
 
 
